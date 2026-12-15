@@ -1,13 +1,16 @@
 # How Have the Causes of NYC Subway Delays Changed Since 2020?
 
+Ain Siddiqui and Noah Apteker
+
 A STAT 5702 (Exploratory Data Analysis and Visualization) final project that uses the MTA's own open data to show what causes New York City subway delays, how that has changed since 2020, and how one disruption can affect several lines at once.
 
-The project has two main parts:
+The project has three main parts:
 
 - **The website**, live at **[whythetrainislate.netlify.app](https://whythetrainislate.netlify.app/)**: an interactive subway station where each train opens its line's delay record, plus a dashboard of incidents by cause and by line and a link to the full report. Its files are in [`docs/`](docs/), and Netlify redeploys it whenever `main` changes.
-- **The report** ([`report/final-report.pdf`](report/final-report.pdf)): the full write-up of our research questions, figures, findings and limitations.
+- **The slides** ([`docs/slides.html`](docs/slides.html)), live at **[whythetrainislate.netlify.app/slides.html](https://whythetrainislate.netlify.app/slides.html)**: our interactive presentation. Advancing past the last slide returns to the website.
+- **The report** ([`report/final-report.pdf`](report/final-report.pdf)): the full write-up of our research questions, methods, figures, findings and limitations.
 
-The notebook in `notebooks/` is a working sandbox where we explored the data and drafted figures.
+The analysis code and every figure are in [`notebooks/EDAV_Subway_Analysis.ipynb`](notebooks/EDAV_Subway_Analysis.ipynb).
 
 ## Main findings
 
@@ -21,29 +24,29 @@ The notebook in `notebooks/` is a working sandbox where we explored the data and
 | Dataset | Source | In this repo |
 |---|---|---|
 | MTA Subway Delay-Causing Incidents: Beginning 2020 | [data.ny.gov/d/g937-7k7c](https://data.ny.gov/d/g937-7k7c) | `data/subway_incidents.csv` |
-| MTA Service Alerts: Beginning April 2020 | [data.ny.gov/d/7kct-peq7](https://data.ny.gov/d/7kct-peq7) | Not included (about 140 MB, over GitHub's file limit). Download it and save it as `data/MTA_Service_Alerts.csv`. |
+| MTA Service Alerts: Beginning April 2020 | [data.ny.gov/d/7kct-peq7](https://data.ny.gov/d/7kct-peq7) | `data/MTA_Service_Alerts_subway_snapshot.csv.gz`: subway alerts only, with the six columns we use (the full download is about 140 MB, over GitHub's file limit) |
 
 Both are published by the Metropolitan Transportation Authority on the New York State Open Data portal. The incidents data runs from January 2020 to October 2026; the service alerts from April 2020 to August 2026.
 
 ## Repository layout
 
 ```
-data/        incident counts (the service alerts CSV is downloaded separately)
-docs/        the website (index.html, data.json, build_data.py, final-report.pdf), published by Netlify
-notebooks/   sandbox notebook for exploring the data and drafting figures
+data/        incident counts and the subway service-alerts snapshot
+docs/        the website (index.html, slides.html, data.json, build_data.py, final-report.pdf), published by Netlify
+notebooks/   analysis notebook with every figure
 report/      project proposal and final report
 ```
 
-## The sandbox notebook
+## The notebook
 
-`notebooks/exploration.ipynb` is where we explored the data and drafted figures before adding them to the report and website. It was written in Google Colab and reads `/content/subway_incidents.csv` and `/content/MTA_Service_Alerts.csv`. Upload both files to Colab, or change those paths to `data/...` to run it locally.
+`notebooks/EDAV_Subway_Analysis.ipynb` builds every figure in the report. It looks for both datasets in a `data/` folder next to where it runs, checks them against stored checksums, and downloads any that are missing from this repository, so it runs in Colab or locally without setup.
 
 ## Reproducing the website data
 
 `docs/build_data.py` rebuilds `docs/data.json` from the two datasets:
 
 ```bash
-python3 docs/build_data.py data/subway_incidents.csv data/MTA_Service_Alerts.csv
+python3 docs/build_data.py data/subway_incidents.csv data/MTA_Service_Alerts_subway_snapshot.csv.gz
 ```
 
 It needs Python 3 with pandas. To view the site locally, serve the folder rather than opening the file directly, because the page loads `data.json`:
