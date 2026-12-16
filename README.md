@@ -1,6 +1,6 @@
 # Why the Train Is Late
 
-Ain Siddiqui and Noah Apteker
+Ain Siddiqui (as8316) and Noah Apteker (nta3125)
 
 An analysis of how the causes of NYC subway delays have changed since 2020 and how disruptions affect connected subway lines.
 
